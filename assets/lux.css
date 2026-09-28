@@ -254,3 +254,10 @@ main .eyebrow::before{
   padding-top:3.5rem;
   width:100%;
 }
+
+/* ---------- Stat numerals: use mono so "1:1" reads clearly ---------- */
+#top div[class*="items-end justify-between"] .display-font{
+  font-family:var(--app-font-mono);
+  font-size:1.6rem;
+  letter-spacing:.02em;
+}
