@@ -1,44 +1,467 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Simply Polished Cleaning Services</title>
-    <meta name="description" content="Simply Polished Cleaning Services — thoughtful home cleaning for people who notice the difference. Regular, deep, and move-in/move-out cleaning for local homes." />
-    <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="Simply Polished Cleaning Services" />
-    <meta property="og:description" content="Thoughtful home cleaning for people who notice the difference. Careful service, made for the way you live." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Simply Polished Cleaning Services" />
-    <meta name="twitter:description" content="Thoughtful home cleaning for people who notice the difference. Careful service, made for the way you live." />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="assets/index-CqN5CgcN.js"></script>
-    <link rel="stylesheet" crossorigin href="assets/index-D-HsS24l.css">
-    <link rel="stylesheet" href="assets/lux.css">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simply Polished Cleaning Services</title>
+  <meta name="description" content="Simply Polished Cleaning Services — thoughtful home cleaning for people who notice the difference. Regular, deep, and move-out cleaning for homes across the Okanagan." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Simply Polished Cleaning Services" />
+  <meta property="og:description" content="A cleaner space. A brighter day." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="assets/fonts/fonts-local.css">
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "HouseCleaning",
-  "name": "Simply Polished Cleaning Services",
-  "slogan": "A cleaner space. A brighter day.",
-  "telephone": "+1-250-462-6470",
-  "email": "okanogansimplypolishedclean@gmail.com",
-  "url": "https://savannaswitzer-maker.github.io/Simply-polished-cleaning-/",
-  "areaServed": { "@type": "AdministrativeArea", "name": "Okanagan, British Columbia, Canada" },
-  "priceRange": "$$",
-  "makesOffer": [
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Regular cleaning" }, "priceSpecification": { "@type": "PriceSpecification", "price": "35", "priceCurrency": "CAD", "description": "$35/hr per person" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Deep cleaning" }, "priceSpecification": { "@type": "PriceSpecification", "price": "40", "priceCurrency": "CAD", "description": "$40/hr per person" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Move out clean" }, "priceSpecification": { "@type": "PriceSpecification", "price": "50", "priceCurrency": "CAD", "description": "$50/hr per person" } }
-  ]
-}
-</script>
+  {
+    "@context": "https://schema.org",
+    "@type": "HouseCleaning",
+    "name": "Simply Polished Cleaning Services",
+    "slogan": "A cleaner space. A brighter day.",
+    "telephone": "+1-250-462-6470",
+    "email": "okanogansimplypolishedclean@gmail.com",
+    "url": "https://savannaswitzer-maker.github.io/Simply-polished-cleaning-/",
+    "areaServed": { "@type": "AdministrativeArea", "name": "Okanagan, British Columbia, Canada" },
+    "priceRange": "$$"
+  }
+  </script>
+  <style>
+    :root{
+      --cream:#f6f0e4;
+      --cream-deep:#f0e8d5;
+      --ink:#3d2417;
+      --ink-soft:#6b4a33;
+      --muted:#9a866c;
+      --beige:#c9b58f;
+      --beige-deep:#a98f66;
+      --lav:#3d2417;
+      --lav-deep:#2c180e;
+      --lav-soft:#e8dcc6;
+      --lav-pale:#f1e8d6;
+      --line:#d9cbae;
+      --card:#fffdf8;
+      --taupe:#4a2c1a;
+    }
+    *{ margin:0; padding:0; box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      background:var(--cream); color:var(--ink);
+      font-family:'Cormorant Garamond', Georgia, serif;
+      font-size:19px; line-height:1.6;
+      -webkit-font-smoothing:antialiased; overflow-x:hidden;
+    }
+    ::selection{ background:var(--lav); color:#fff; }
+    .caps{ text-transform:uppercase; letter-spacing:.4em; text-indent:.4em; font-weight:500; }
+    .script{ font-family:'Pinyon Script', cursive; font-weight:400; }
+    .wrap{ max-width:1180px; margin:0 auto; padding:0 36px; }
+
+    /* ---------- pill nav ---------- */
+    .topbar{
+      position:absolute; top:0; left:0; right:0; z-index:10;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:20px 40px;
+    }
+    .topbar .logo img{ height:58px; width:auto; }
+    .pills{ display:flex; gap:34px; align-items:center; }
+    .pills a{
+      text-decoration:none; font-size:19px; font-weight:500;
+      color:var(--ink); white-space:nowrap; transition:all .3s;
+    }
+    .pills a:hover{ opacity:.65; }
+    .pills a.active{ border-bottom:2px solid var(--ink); padding-bottom:3px; }
+    .pills a.tel{ font-size:19px; }
+    .pills a.book{
+      background:var(--ink); color:#f6f0e4; font-size:17px;
+      padding:13px 30px; border-radius:999px;
+    }
+    .pills a.book:hover{ opacity:.88; }
+
+    /* ---------- hero ---------- */
+    .hero{
+      min-height:96vh; background:var(--cream); color:var(--ink);
+      display:flex; align-items:center; padding:140px 40px 80px;
+    }
+    .hero-inner{
+      max-width:1180px; margin:0 auto; width:100%;
+      display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center;
+    }
+    .hero-eyebrow{ font-size:14px; letter-spacing:.42em; text-transform:uppercase; color:var(--ink); margin-bottom:20px; padding:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); max-width:560px; }
+    .hero-spark{ font-size:.32em; vertical-align:super; }
+    .hero h1{ font-size:clamp(48px, 6vw, 88px); font-weight:500; line-height:1.05; }
+    .hero h1 .script{ font-size:1.1em; }
+    .hero .tagline{ margin-top:22px; font-size:clamp(22px,2.4vw,30px); }
+    .hero .sub{ margin-top:14px; max-width:520px; font-style:italic; color:var(--ink-soft); font-size:20px; }
+    .hero-ctas{ display:flex; gap:16px; flex-wrap:wrap; margin-top:36px; }
+    .pill-cta{
+      display:inline-block; background:var(--ink); color:#f6f0e4;
+      font-size:18px; font-weight:600;
+      padding:18px 44px; border-radius:999px; text-decoration:none;
+      box-shadow:0 18px 40px -14px rgba(61,36,23,.5); transition:all .3s;
+    }
+    .pill-cta:hover{ transform:translateY(-3px); }
+    .pill-ghost{
+      display:inline-block; background:transparent; color:var(--ink); border:1px solid var(--ink);
+      font-size:18px; font-weight:600;
+      padding:18px 44px; border-radius:999px; text-decoration:none; transition:all .3s;
+    }
+    .pill-ghost:hover{ background:rgba(61,36,23,.06); transform:translateY(-3px); }
+    .hero-days{ margin-top:34px; font-size:14px; letter-spacing:.24em; text-transform:uppercase; color:var(--ink-soft); line-height:2.1; }
+    .hero-photo{ position:relative; }
+    .hero-photo img{
+      width:100%; height:640px; object-fit:cover; display:block;
+      border-radius:999px 999px 18px 18px; border:1px solid var(--line);
+      box-shadow:0 34px 70px -34px rgba(61,36,23,.45);
+    }
+    .hero-badge{
+      position:absolute; left:-28px; bottom:36px; background:#f6f0e4; border:1px solid var(--line);
+      border-radius:14px; padding:20px 28px; text-align:center;
+      box-shadow:0 24px 50px -24px rgba(61,36,23,.45);
+    }
+    .hero-badge .big{ font-size:28px; font-weight:600; }
+    .hero-badge .small{ font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--ink-soft); margin-top:4px; }
+    .hero-trust{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; margin-top:44px; max-width:640px; }
+    .hero-trust .t{ border-left:1px solid var(--line); padding-left:18px; }
+    .hero-trust .t:first-child{ border-left:none; padding-left:0; }
+    .hero-trust h4{ font-size:13px; letter-spacing:.26em; text-transform:uppercase; font-weight:700; line-height:1.7; }
+    .hero-trust p{ font-style:italic; color:var(--ink-soft); font-size:17px; margin-top:6px; }
+    .hero-script{ margin-top:44px; padding-top:26px; border-top:1px solid var(--line); max-width:640px; }
+    .hero-script .script{ font-size:34px; }
+    @media (max-width:900px){
+      .hero{ padding:120px 22px 64px; }
+      .hero-inner{ grid-template-columns:1fr; gap:40px; }
+      .hero-photo img{ height:420px; }
+      .hero-badge{ left:16px; bottom:16px; }
+    }
+
+    /* ---------- sections ---------- */
+    section{ padding:100px 0; }
+    .sec-head{ text-align:center; max-width:760px; margin:0 auto; }
+    .eyebrow{ font-size:13px; color:var(--beige-deep); letter-spacing:.4em; text-transform:uppercase; margin-bottom:14px; }
+    h2.title{ font-size:clamp(34px, 4.6vw, 56px); font-weight:600; letter-spacing:.06em; }
+    h2.title .script{ color:var(--taupe); font-size:1.1em; letter-spacing:0; }
+    .sec-sub{ margin-top:14px; font-style:italic; color:var(--ink-soft); font-size:20px; }
+    .mini-rule{ width:72px; height:2px; background:var(--ink); margin:26px auto 0; opacity:.7; }
+
+    /* ---------- services ---------- */
+    .svc-trio{ display:grid; grid-template-columns:repeat(3,1fr); gap:44px; margin-top:64px; text-align:center; }
+    .svc .icon{ width:120px; height:120px; margin:0 auto; }
+    .svc h3{ margin-top:22px; font-size:22px; letter-spacing:.24em; text-indent:.24em; text-transform:uppercase; }
+    .svc .price{ font-size:36px; font-weight:600; color:var(--taupe); margin-top:8px; }
+    .svc .price small{ font-size:14px; color:var(--muted); letter-spacing:.18em; text-transform:uppercase; font-weight:500; }
+    .svc p{ font-style:italic; color:var(--ink-soft); margin-top:12px; font-size:18px; max-width:320px; margin-left:auto; margin-right:auto; }
+
+    /* ---------- addons ---------- */
+    .band{ background:#fffdf8; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .addon-rows{ max-width:840px; margin:44px auto 0; }
+    .addon-row{ display:flex; align-items:baseline; gap:16px; padding:18px 4px; border-bottom:1px solid var(--line); font-size:21px; }
+    .addon-row:first-child{ border-top:1px solid var(--line); }
+    .addon-row .dots{ flex:1; border-bottom:2px dotted var(--line); transform:translateY(-5px); }
+    .addon-row b{ font-size:24px; color:var(--taupe); }
+    .travel-note{ text-align:center; margin-top:28px; font-style:italic; color:var(--ink-soft); }
+
+    /* ---------- approach ---------- */
+    .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:40px; margin-top:60px; position:relative; }
+    .steps::before{
+      content:""; position:absolute; top:44px; left:14%; right:14%; height:1px;
+      background:repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 16px);
+    }
+    .step{ text-align:center; padding:0 12px; position:relative; }
+    .step .num{
+      width:88px; height:88px; margin:0 auto; border:1px solid var(--line); border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-size:34px; font-style:italic; color:var(--taupe); background:var(--card);
+      position:relative; z-index:1;
+    }
+    .step h3{ margin:18px 0 10px; font-size:18px; letter-spacing:.26em; text-indent:.26em; text-transform:uppercase; }
+    .step p{ font-style:italic; color:var(--ink-soft); }
+
+    /* ---------- gallery ---------- */
+    .gallery3{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; max-width:1060px; margin:52px auto 0; }
+    .gframe{ background:var(--card); border:1px solid var(--line); padding:10px; box-shadow:0 24px 50px -30px rgba(91,73,54,.4); }
+    .gframe img{ width:100%; height:330px; object-fit:cover; display:block; }
+    .gframe figcaption{ text-align:center; padding:14px 6px 8px; font-style:italic; color:var(--ink-soft); }
+    .gallery2{ display:grid; grid-template-columns:1fr 1fr; gap:26px; max-width:860px; margin:56px auto 0; }
+    .gallery2 .gframe img{ height:300px; }
+
+    /* ---------- promise ---------- */
+    .promise{ text-align:center; max-width:760px; margin:0 auto; }
+    .promise .script{ font-size:clamp(42px, 5.6vw, 64px); line-height:1.25; }
+    .promise p{ font-style:italic; color:var(--ink-soft); margin-top:20px; font-size:20px; }
+
+    /* ---------- contact ---------- */
+    .contact-cards{ display:flex; gap:24px; justify-content:center; flex-wrap:wrap; margin-top:48px; }
+    .contact-card{
+      border:1px solid var(--line); background:var(--card); border-radius:8px;
+      padding:34px 48px; min-width:290px; text-decoration:none; color:var(--ink); text-align:center;
+      transition:transform .3s, box-shadow .3s;
+    }
+    .contact-card:hover{ transform:translateY(-6px); box-shadow:0 24px 44px -22px rgba(91,73,54,.45); }
+    .contact-card svg{ width:36px; height:36px; stroke:var(--beige-deep); fill:none; stroke-width:1.5; }
+    .contact-card .lbl{ display:block; margin-top:12px; font-size:12px; letter-spacing:.32em; text-indent:.32em; text-transform:uppercase; color:var(--muted); }
+    .contact-card .val{ display:block; margin-top:8px; font-size:23px; font-weight:600; overflow-wrap:anywhere; }
+    .contact-note{ text-align:center; margin-top:30px; font-style:italic; color:var(--ink-soft); }
+
+    /* ---------- footer ---------- */
+    footer{ background:var(--cream-deep); color:var(--ink); border-top:1px solid var(--line); }
+    footer .wrap{ padding-top:72px; padding-bottom:48px; text-align:center; }
+    footer .script{ font-size:46px; color:var(--taupe); }
+    footer .fine{ margin-top:18px; font-size:13px; letter-spacing:.3em; text-transform:uppercase; color:var(--muted); }
+    footer .flourish{ color:var(--beige-deep); font-size:18px; margin-bottom:12px; }
+
+    @media (max-width:900px){
+      .topbar{ padding:14px 16px; }
+      .topbar .logo img{ height:44px; }
+      .pills a:not(.book){ display:none; }
+      .svc-trio{ grid-template-columns:1fr; max-width:440px; margin-left:auto; margin-right:auto; }
+      .steps{ grid-template-columns:1fr; gap:36px; }
+      .steps::before{ display:none; }
+      .gallery3{ grid-template-columns:1fr; max-width:440px; }
+      .gallery2{ grid-template-columns:1fr; }
+      .hero{ min-height:88vh; }
+      .wrap{ padding:0 22px; }
+    }
+  </style>
 </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<body>
+
+  <nav class="topbar">
+    <a class="logo" href="#top"><img src="images/logo-dark.png" alt="Simply Polished" /></a>
+    <div class="pills">
+      <a class="active" href="#top">Home</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#approach">About</a>
+      <a href="#contact">Contact</a>
+      <a class="tel" href="tel:+12504626470">✆ 250 462 6470</a>
+      <a class="book" href="#contact">Book Online →</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">Penticton &amp; Summerland</p>
+        <h1>Come home<br/>to <span class="script">clean.</span> <span class="hero-spark">✦</span></h1>
+        <p class="tagline">A cleaner space. A brighter day.</p>
+        <p class="sub">Professional, reliable cleaning for busy homes — detailed, trustworthy, and tailored to your space.</p>
+        <div class="hero-ctas">
+          <a class="pill-cta" href="#contact">Book Online →</a>
+          <a class="pill-ghost" href="#services">View Services</a>
+        </div>
+        <div class="hero-trust">
+          <div class="t"><h4>✦ Spotless Results</h4><p>Every clean, every time</p></div>
+          <div class="t"><h4>⛨ Trusted &amp; Reliable</h4><p>Careful, detail-focused cleaners</p></div>
+          <div class="t"><h4>⌖ Penticton &amp; Summerland</h4><p>Serving the Okanagan</p></div>
+        </div>
+        <div class="hero-script"><span class="script">A cleaner space. A brighter day.</span></div>
+      </div>
+      <div class="hero-photo">
+        <img src="images/hero-tub.jpg" alt="Spotless marble soaking tub with a vineyard view" />
+        <div class="hero-badge">
+          <div class="big">Now Booking</div>
+          <div class="small">Weekly · Bi-Weekly · Deep &amp; Move-Out</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="title">OUR CLEANING SERVICES</h2>
+        <div class="mini-rule"></div>
+        <p class="sec-sub">Simple hourly rates, charged per person — confirmed with a free estimate before we begin.</p>
+      </div>
+      <div class="svc-trio">
+        <div class="svc">
+          <svg class="icon" viewBox="0 0 120 120" aria-hidden="true">
+            <g fill="#c9b58f">
+              <path d="M60 8l2.6 7.4 7.4 2.6-7.4 2.6L60 28l-2.6-7.4L50 18l7.4-2.6z"/>
+              <path d="M92 30l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8z"/>
+              <path d="M28 30l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8z"/>
+            </g>
+            <g>
+              <rect x="44" y="48" width="32" height="52" rx="9" fill="#c9b58f"/>
+              <rect x="50" y="38" width="20" height="12" rx="3" fill="#c9b58f"/>
+              <path d="M76 40h15l8-10h-11l-4 6h-8z" fill="#c9b58f"/>
+              <rect x="86" y="26" width="12" height="6" rx="3" fill="#c9b58f"/>
+              <path d="M52 60h16M52 70h16M52 80h10" stroke="#f7f2e8" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g fill="#c9b58f">
+              <path d="M34 84l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z"/>
+              <path d="M86 84l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z"/>
+            </g>
+          </svg>
+          <h3>Regular clean</h3>
+          <div class="price">$35<small>/hr per person</small></div>
+          <p>Dusting, vacuuming &amp; mopping, kitchen &amp; bathroom, tidying — interior windows and mirrors included.</p>
+        </div>
+        <div class="svc">
+          <svg class="icon" viewBox="0 0 120 120" aria-hidden="true">
+            <g fill="#c9b58f">
+              <path d="M60 8l2.6 7.4 7.4 2.6-7.4 2.6L60 28l-2.6-7.4L50 18l7.4-2.6z"/>
+            </g>
+            <g>
+              <path d="M38 62h44l-6 44H44z" fill="#c9b58f"/>
+              <rect x="34" y="56" width="52" height="10" rx="4" fill="#b89e72"/>
+              <rect x="56" y="14" width="7" height="46" rx="3.5" fill="#c9b58f" transform="rotate(18 60 30)"/>
+              <g stroke="#c9b58f" stroke-width="5" stroke-linecap="round">
+                <path d="M52 66l-8 22M60 66l-2 24M68 66l4 24M76 66l10 20"/>
+              </g>
+            </g>
+            <g fill="#c9b58f">
+              <path d="M28 84l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z"/>
+              <path d="M92 84l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z"/>
+            </g>
+          </svg>
+          <h3>Deep clean</h3>
+          <div class="price">$40<small>/hr per person</small></div>
+          <p>Inside appliances, baseboards, blinds, vents, grout scrubbing and extra care for high-touch areas.</p>
+        </div>
+        <div class="svc">
+          <svg class="icon" viewBox="0 0 120 120" aria-hidden="true">
+            <g fill="#c9b58f">
+              <path d="M60 8l2.6 7.4 7.4 2.6-7.4 2.6L60 28l-2.6-7.4L50 18l7.4-2.6z"/>
+              <path d="M92 34l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8z"/>
+              <path d="M28 34l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8z"/>
+            </g>
+            <g>
+              <path d="M32 52l28-14 28 14v44l-28 14-28-14z" fill="#c9b58f"/>
+              <path d="M32 52l28 14 28-14M60 66v44" stroke="#f7f2e8" stroke-width="3" fill="none"/>
+              <path d="M46 46l14 7M74 46l-14 7" stroke="#b89e72" stroke-width="3"/>
+            </g>
+          </svg>
+          <h3>Move out clean</h3>
+          <div class="price">$50<small>/hr per person</small></div>
+          <p>Cabinet interiors, drawers, closets, wall spot cleaning and a full appliance deep clean.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADD-ONS -->
+  <section class="band" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Finishing touches</div>
+        <h2 class="title">Add-<span class="script">ons</span></h2>
+      </div>
+      <div class="addon-rows">
+        <div class="addon-row"><span>Inside oven</span><span class="dots"></span><b>+$35</b></div>
+        <div class="addon-row"><span>Inside fridge</span><span class="dots"></span><b>+$35</b></div>
+        <div class="addon-row"><span>Baseboards</span><span class="dots"></span><b>+$40</b></div>
+        <div class="addon-row"><span>Inside cabinets</span><span class="dots"></span><b>+$40</b></div>
+      </div>
+      <p class="travel-note">$15 travel fee — Penticton, Summerland &amp; Naramata · Free estimates · Final pricing based on home size, condition &amp; frequency</p>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section id="approach">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">The Simply Polished approach</div>
+        <h2 class="title">A cleaner home is <span class="script">only the beginning</span></h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">01</div>
+          <h3>Walk-through</h3>
+          <p>A short, thoughtful walk-through tells us what matters in your space.</p>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <h3>Familiar faces</h3>
+          <p>The same trusted team, returning with care and context.</p>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <h3>Finished details</h3>
+          <p>Every surface finished. Every detail put back with intention.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Fresh spaces</div>
+        <h2 class="title">Homes that <span class="script">feel</span> like this</h2>
+      </div>
+      <div class="gallery3">
+        <figure class="gframe">
+          <img src="images/home-living-room.webp" alt="Freshly cleaned living room in warm daylight" />
+          <figcaption>Living rooms, reset</figcaption>
+        </figure>
+        <figure class="gframe">
+          <img src="images/home-kitchen.webp" alt="Spotless kitchen with gleaming counters" />
+          <figcaption>Kitchens, gleaming</figcaption>
+        </figure>
+        <figure class="gframe">
+          <img src="images/home-bedroom.webp" alt="Crisp freshly made bed in soft morning light" />
+          <figcaption>Bedrooms, crisp</figcaption>
+        </figure>
+      </div>
+      <div class="sec-head" style="margin-top:70px;">
+        <div class="eyebrow">Detail work</div>
+        <h2 class="title" style="font-size:clamp(28px,3.4vw,40px);">The <span class="script">difference</span></h2>
+      </div>
+      <div class="gallery2">
+        <figure class="gframe">
+          <img src="images/oven-before.png" alt="Oven before cleaning, with visible baked-on residue" />
+          <figcaption>Before — baked-on residue</figcaption>
+        </figure>
+        <figure class="gframe">
+          <img src="images/oven-after.png" alt="Oven after cleaning, with a bright clean surface" />
+          <figcaption>After — ready for the next meal</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMISE -->
+  <section>
+    <div class="wrap">
+      <div class="promise">
+        <div class="script">We notice what others pass by.</div>
+        <p>From the edge of a baseboard to the way a room feels when you walk into it — our work is measured in the details that make daily life feel easy.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="padding-top:20px;">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Get in touch</div>
+        <h2 class="title">Let's make <span class="script">room</span> for it</h2>
+      </div>
+      <div class="contact-cards">
+        <a class="contact-card" href="tel:+12504626470">
+          <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          <span class="lbl">Call or text</span>
+          <span class="val">250-462-6470</span>
+        </a>
+        <a class="contact-card" href="mailto:okanogansimplypolishedclean@gmail.com">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+          <span class="lbl">Email</span>
+          <span class="val" style="font-size:18px;">okanogansimplypolishedclean@gmail.com</span>
+        </a>
+      </div>
+      <p class="contact-note">No pressure, no sales script — just a thoughtful first conversation.<br/>Serving homes across the Okanagan.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="flourish">✦</div>
+      <div class="script">A cleaner space. A brighter day.</div>
+      <div class="fine">Simply Polished Cleaning Services · Made with care, one space at a time</div>
+    </div>
+  </footer>
+
+</body>
 </html>
